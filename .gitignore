@@ -1,0 +1,5 @@
+build/
+*.ipa
+*.sdk/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,57 @@
+<p align="center"><img src="ios/icons/AppIcon60x60@3x.png" width="120" alt="CSP Midi Editor icon"></p>
+
+# CSP Midi Editor
+
+A touch-friendly MIDI piano roll for iPhone, iPad and desktop browsers that plays on a Yamaha Clavinova CSP and drives its Stream Lights. Built and used with a CSP-170.
+
+> Unofficial hobby project. Not affiliated with or endorsed by Yamaha. Yamaha, Clavinova, Stream Lights and Smart Pianist are trademarks of their owner.
+
+## Features
+- Piano roll: add, move, resize, erase, box select, copy and paste between channels
+- Record from the piano, play, pause, stop, seek, loop, 50–100% speed
+- Up to 13 channels, General MIDI instruments, mute and solo
+- Stream Lights follow the current channel or all channels
+- Grid up to 1/32 and triplets, chord tool, scale highlight, velocity lane, quantize, legato, strum, transpose
+- Metronome and tap tempo
+- MIDI import and export, with right and left hand parts for Smart Pianist notation
+- Named projects, English and Persian UI, simple built-in synth when no piano is connected
+
+## Install on iPhone
+1. Download the IPA from **Releases** (or the **Actions** artifact).
+2. Sideload it with [Sideloadly](https://sideloadly.io) using your Apple ID.
+3. Enable **Settings → Privacy & Security → Developer Mode**, then trust your profile in **VPN & Device Management**.
+
+With a free Apple ID the app must be reinstalled every 7 days.
+
+## Connect the piano
+Use an Apple Lightning to USB 3 Camera Adapter (on Lightning iPhones) and a USB cable to the piano's **USB TO HOST** port. Close Smart Pianist, then tap ⚙ → **Connect piano** → **Test lights**.
+
+## Run on desktop
+Install the Yamaha Steinberg USB Driver (Windows), then:
+
+```bash
+cd web
+python -m http.server 8000
+```
+
+Open http://localhost:8000 in Chrome or Edge and allow MIDI access.
+
+## Build
+On macOS with Xcode: `bash scripts/build.sh`. GitHub Actions runs the same script.
+
+## Project layout
+| Path | Contents |
+|---|---|
+| `web/index.html` | The whole editor |
+| `ios/main.m` | WKWebView shell and CoreMIDI bridge |
+| `ios/icons/` | App icons |
+| `scripts/build.sh` | Builds the unsigned IPA |
+
+## Known limitations
+Pedal and chord data are not kept or recorded, drum channel 10 is not imported, and there is no wait mode or note split/glue yet.
+
+## فارسی
+ویرایشگر پیانو رول MIDI برای Yamaha CSP با کنترل چراغ‌های پیانو، ضبط، و خروجی سازگار با Smart Pianist. این پروژه غیررسمی است.
+
+## License
+MIT
