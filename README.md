@@ -39,6 +39,14 @@ Open http://localhost:8000 in Chrome or Edge and allow MIDI access.
 ## Build
 On macOS with Xcode: `bash scripts/build.sh`. GitHub Actions runs the same script.
 
+**Touch-friendly MIDI piano roll for iPhone and desktop, with Yamaha Clavinova CSP Stream Lights support and recording (unofficial).**
+
+### 🎹 [Open the web app](https://peyman1k.github.io/CSP-Midi-Editor/)
+### 📱 [Download the latest IPA](https://github.com/peyman1k/CSP-Midi-Editor/releases/latest/download/CSP.Midi.Editor.ipa)
+
+- **Windows, Mac and Android:** open the web app in Chrome (or Edge on desktop) to connect the piano over USB.
+- **iPhone and iPad:** install the IPA to connect the piano. The web version works without a piano connection.
+
 ## Project layout
 | Path | Contents |
 |---|---|
