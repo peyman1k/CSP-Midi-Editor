@@ -5,10 +5,17 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash scripts/build.sh
+      - name: Install compiler
+        run: sudo apt-get update && sudo apt-get install -y clang lld
+      - name: Get iOS SDK
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          git -C "$RUNNER_TEMP/sdks" sparse-checkout set iPhoneOS16.5.sdk
+      - name: Build
+        run: SDK="$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" bash scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: CSPMidiEditor
