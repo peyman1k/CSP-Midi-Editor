@@ -13,8 +13,8 @@ python3 - "$APP/Info.plist" <<'PY'
 import plistlib, sys
 icons = lambda *n: {'CFBundlePrimaryIcon': {'CFBundleIconFiles': ['AppIcon' + x for x in n]}}
 info = dict(CFBundleIdentifier='com.example.pianoroll', CFBundleExecutable='PianoRoll', CFBundleName='PianoRoll',
-    CFBundleDisplayName='CSP Midi Editor', CFBundlePackageType='APPL', CFBundleShortVersionString='2.0',
-    CFBundleVersion='5', CFBundleInfoDictionaryVersion='6.0', CFBundleSupportedPlatforms=['iPhoneOS'],
+    CFBundleDisplayName='CSP Midi Editor', CFBundlePackageType='APPL', CFBundleShortVersionString='3.0',
+    CFBundleVersion='10', CFBundleInfoDictionaryVersion='6.0', CFBundleSupportedPlatforms=['iPhoneOS'],
     MinimumOSVersion='15.0', LSRequiresIPhoneOS=True, UIDeviceFamily=[1, 2], UILaunchScreen={},
     UIRequiredDeviceCapabilities=['arm64'], CFBundleIcons=icons('60x60'),
     UISupportedInterfaceOrientations=['UIInterfaceOrientation' + o for o in ('Portrait', 'LandscapeLeft', 'LandscapeRight')])

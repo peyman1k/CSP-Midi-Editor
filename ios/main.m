@@ -10,6 +10,7 @@ static NSString *shim = @"const mh=window.webkit.messageHandlers.midi;"
 @interface VC : UIViewController <WKScriptMessageHandlerWithReply> { MIDIClientRef client; MIDIPortRef port, inport; WKWebView *web; }
 @end
 @implementation VC
+- (UIStatusBarStyle)preferredStatusBarStyle { return UIStatusBarStyleLightContent; }
 - (void)viewDidLoad {
   [super viewDidLoad];
   MIDIClientCreate(CFSTR("PianoRoll"), NULL, NULL, &client);
@@ -59,7 +60,7 @@ static NSString *shim = @"const mh=window.webkit.messageHandlers.midi;"
       MIDISend(port, MIDIGetDestination([b[@"i"] intValue]), &list);
   }
   if ([cmd isEqual:@"save"]) {
-    NSURL *u = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:@"song.mid"];
+    NSURL *u = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:b[@"name"] ?: @"song.mid"];
     [data writeToURL:u atomically:YES];
     UIActivityViewController *a = [[UIActivityViewController alloc] initWithActivityItems:@[u] applicationActivities:nil];
     a.popoverPresentationController.sourceView = self.view;
