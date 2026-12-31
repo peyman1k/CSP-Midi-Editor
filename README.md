@@ -4,6 +4,9 @@
 
 A touch-friendly MIDI piano roll for iPhone, iPad and desktop browsers that plays on a Yamaha Clavinova CSP and drives its Stream Lights. Built and used with a CSP-170.
 
+### 🎹 [Open the web app](https://peyman1k.github.io/CSP-Midi-Editor/)
+### 📱 [Download the latest IPA](https://github.com/peyman1k/CSP-Midi-Editor/releases/latest/download/CSP.Midi.Editor.ipa)
+
 > Unofficial hobby project. Not affiliated with or endorsed by Yamaha. Yamaha, Clavinova, Stream Lights and Smart Pianist are trademarks of their owner.
 
 ## Features
@@ -15,6 +18,10 @@ A touch-friendly MIDI piano roll for iPhone, iPad and desktop browsers that play
 - Metronome and tap tempo
 - MIDI import and export, with right and left hand parts for Smart Pianist notation
 - Named projects, English and Persian UI, simple built-in synth when no piano is connected
+- Practice mode: playback waits for your notes, with one-hand practice
+- Pedal recording and MIDI support, CSP-170 voices
+- Project backup and restore
+- Two-finger zoom, vertical and horizontal
 
 ## Install on iPhone
 1. Download the IPA from **Releases** (or the **Actions** artifact).
@@ -41,8 +48,6 @@ On macOS with Xcode: `bash scripts/build.sh`. GitHub Actions runs the same scrip
 
 **Touch-friendly MIDI piano roll for iPhone and desktop, with Yamaha Clavinova CSP Stream Lights support and recording (unofficial).**
 
-### 🎹 [Open the web app](https://peyman1k.github.io/CSP-Midi-Editor/)
-### 📱 [Download the latest IPA](https://github.com/peyman1k/CSP-Midi-Editor/releases/latest/download/CSP.Midi.Editor.ipa)
 
 - **Windows, Mac and Android:** open the web app in Chrome (or Edge on desktop) to connect the piano over USB.
 - **iPhone and iPad:** install the IPA to connect the piano. The web version works without a piano connection.
@@ -56,7 +61,7 @@ On macOS with Xcode: `bash scripts/build.sh`. GitHub Actions runs the same scrip
 | `scripts/build.sh` | Builds the unsigned IPA |
 
 ## Known limitations
-Pedal and chord data are not kept or recorded, drum channel 10 is not imported, and there is no wait mode or note split/glue yet.
+Chord data is not kept, drum channel 10 is not imported, and there is no note split/glue yet. Only the CSP-170 has been tested.
 
 ## فارسی
 ویرایشگر پیانو رول MIDI برای Yamaha CSP با کنترل چراغ‌های پیانو، ضبط، و خروجی سازگار با Smart Pianist. این پروژه غیررسمی است.
